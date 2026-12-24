@@ -1,0 +1,104 @@
+DevShelf tool check 
+Date: 25-12-2026  0:42:53.62 
+
+Microsoft Windows [Version 10.0.19045.6466]
+ 
+===== py ===== 
+C:\Users\User\AppData\Local\Microsoft\WindowsApps\py.exe
+===== python ===== 
+C:\msys64\mingw64\bin\python.exe
+C:\Users\User\AppData\Local\Microsoft\WindowsApps\python.exe
+C:\Users\User\AppData\Local\Python\bin\python.exe
+===== python3 ===== 
+C:\msys64\mingw64\bin\python3.exe
+C:\Users\User\AppData\Local\Microsoft\WindowsApps\python3.exe
+C:\Users\User\AppData\Local\Python\bin\python3.exe
+===== pip ===== 
+C:\Users\User\AppData\Local\Python\bin\pip.exe
+===== node ===== 
+C:\Program Files\nodejs\node.exe
+===== npm ===== 
+C:\Program Files\nodejs\npm
+C:\Program Files\nodejs\npm.cmd
+===== npx ===== 
+C:\Program Files\nodejs\npx
+C:\Program Files\nodejs\npx.cmd
+===== java ===== 
+INFO: Could not find files for the given pattern(s).
+===== javac ===== 
+INFO: Could not find files for the given pattern(s).
+===== gcc ===== 
+C:\msys64\mingw64\bin\gcc.exe
+===== g++ ===== 
+C:\msys64\mingw64\bin\g++.exe
+===== clang ===== 
+INFO: Could not find files for the given pattern(s).
+===== clang++ ===== 
+INFO: Could not find files for the given pattern(s).
+===== dotnet ===== 
+INFO: Could not find files for the given pattern(s).
+===== go ===== 
+INFO: Could not find files for the given pattern(s).
+===== rustc ===== 
+INFO: Could not find files for the given pattern(s).
+===== cargo ===== 
+INFO: Could not find files for the given pattern(s).
+===== php ===== 
+INFO: Could not find files for the given pattern(s).
+===== ruby ===== 
+INFO: Could not find files for the given pattern(s).
+===== gem ===== 
+INFO: Could not find files for the given pattern(s).
+===== git ===== 
+C:\Program Files\Git\cmd\git.exe
+===== winget ===== 
+C:\Users\User\AppData\Local\Microsoft\WindowsApps\winget.exe
+===== code ===== 
+C:\Users\User\AppData\Local\Programs\Microsoft VS Code\bin\code
+C:\Users\User\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd
+ 
+===== VERSIONS ===== 
+--- py -0p 
+ -V:3.14[-64] *   C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\python.exe
+ -V:3.12[-64]     C:\Users\User\AppData\Local\Python\pythoncore-3.12-64\python.exe
+--- python 
+Python 3.14.5
+--- node 
+v24.19.0
+--- npm 
+11.17.0
+--- java 
+'java' is not recognized as an internal or external command,
+operable program or batch file.
+--- gcc 
+gcc (Rev5, Built by MSYS2 project) 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+--- clang 
+'clang' is not recognized as an internal or external command,
+operable program or batch file.
+--- dotnet 
+'dotnet' is not recognized as an internal or external command,
+operable program or batch file.
+--- go 
+'go' is not recognized as an internal or external command,
+operable program or batch file.
+--- rustc 
+'rustc' is not recognized as an internal or external command,
+operable program or batch file.
+--- php 
+'php' is not recognized as an internal or external command,
+operable program or batch file.
+--- ruby 
+'ruby' is not recognized as an internal or external command,
+operable program or batch file.
+--- git 
+git version 2.55.0.windows.3
+--- winget 
+v1.30.320
+--- code 
+1.151.1
+5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+x64

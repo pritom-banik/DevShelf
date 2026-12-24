@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Theme based on the TableBase user-feedback template (Webflow):
+  Arial, #333 text, #F4F4F4 header strip, square #3898EC buttons, white cards with a thin grey
+  border and 5px corners, no shadows, and four status colours:
+  Open #A27019, Planned #3A47FF, In Progress #B31768, Completed #318E61.
+  The app's Tailwind colour names are remapped here, so components keep their classes.
+*/
+@theme {
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  /* corners: buttons and inputs square, cards 5px */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 0px;
+  --radius-xl: 5px;
+  --radius-2xl: 5px;
+  --shadow-sm: none;
+
+  /* neutral greys (the template uses plain greys, not blue-greys) */
+  --color-slate-50: #f4f4f4;
+  --color-slate-100: #ececec;
+  --color-slate-200: #bdbdbd;
+  --color-slate-300: #a9a9a9;
+  --color-slate-400: #8a8a8a;
+  --color-slate-500: #6e6e6e;
+  --color-slate-600: #555555;
+  --color-slate-700: #444444;
+  --color-slate-800: #3b3b3b;
+  --color-slate-900: #333333;
+  --color-slate-950: #242424;
+
+  /* primary: Webflow button blue */
+  --color-indigo-50: #eef6fd;
+  --color-indigo-100: #d8ebfb;
+  --color-indigo-200: #b3d7f7;
+  --color-indigo-300: #86bff2;
+  --color-indigo-400: #5eaaef;
+  --color-indigo-500: #3898ec;
+  --color-indigo-600: #3898ec;
+  --color-indigo-700: #2479c4;
+  --color-indigo-800: #1d5f9a;
+  --color-indigo-900: #164a78;
+
+  /* Completed green: installed, known, success */
+  --color-emerald-50: #eef7f2;
+  --color-emerald-100: #dcefe5;
+  --color-emerald-200: #b6dcc8;
+  --color-emerald-300: #7fc3a0;
+  --color-emerald-400: #4fa97c;
+  --color-emerald-500: #318e61;
+  --color-emerald-600: #318e61;
+  --color-emerald-700: #287551;
+  --color-emerald-800: #215f42;
+  --color-emerald-900: #1a4a33;
+
+  /* Open amber: estimated, large, warnings */
+  --color-amber-50: #fbf5ea;
+  --color-amber-100: #f5e8cf;
+  --color-amber-200: #ead09f;
+  --color-amber-300: #d9ae62;
+  --color-amber-400: #c08c35;
+  --color-amber-500: #a27019;
+  --color-amber-600: #a27019;
+  --color-amber-700: #855b13;
+  --color-amber-800: #6a490f;
+  --color-amber-900: #4f370b;
+  --color-amber-950: #2e2006;
+
+  /* Planned blue: languages, duplicates */
+  --color-violet-100: #e3e5ff;
+  --color-violet-300: #9da4ff;
+  --color-violet-500: #3a47ff;
+  --color-violet-700: #2a35d6;
+  --color-violet-800: #2029a8;
+  --color-sky-100: #e3e5ff;
+  --color-sky-300: #9da4ff;
+  --color-sky-500: #3a47ff;
+  --color-sky-800: #2029a8;
+
+  /* In Progress magenta: extensions */
+  --color-fuchsia-100: #f8e1ed;
+  --color-fuchsia-300: #e08ab6;
+  --color-fuchsia-500: #b31768;
+  --color-fuchsia-700: #b31768;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+}

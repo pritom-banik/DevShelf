@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevShelf - Phase 1 scanner check</title>
+<style>
+  body { font-family: Segoe UI, system-ui, sans-serif; margin: 24px; color: #1f2937; background: #f9fafb; }
+  h1 { margin: 0 0 4px; } .muted { color: #6b7280; }
+  .bar { display: flex; gap: 12px; align-items: center; margin: 16px 0; flex-wrap: wrap; }
+  button { padding: 8px 14px; border: 0; border-radius: 8px; background: #4f46e5; color: #fff; cursor: pointer; }
+  button:disabled { background: #9ca3af; cursor: default; }
+  input[type=search] { padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; min-width: 260px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 24px; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  th { background: #f3f4f6; }
+  .ok { color: #047857; } .err { color: #b91c1c; } .warn { color: #b45309; }
+  .badge { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #e5e7eb; }
+  .known { background: #d1fae5; } .estimated { background: #fef3c7; }
+  .box { padding: 16px; background: #fff; border: 1px dashed #d1d5db; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>DevShelf</h1>
+<div class="muted">Phase 1 scanner check. This is a temporary page; the real interface comes in Phase 2.</div>
+<div class="bar">
+  <button id="rescan">Rescan</button>
+  <span id="state" class="muted"></span>
+  <input type="search" id="q" placeholder="Filter by name...">
+  <label><input type="checkbox" id="all"> Show all winget apps</label>
+</div>
+<div id="out"><div class="box">Loading...</div></div>
+<script>
+let token = null, data = null, poll = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const size = (b) => b == null ? "unknown" : b < 1024 ? b + " B" : b < 1048576 ? (b/1024).toFixed(1) + " KB" : (b/1048576).toFixed(1) + " MB";
+const date = (d, c) => d ? `${esc(d.slice(0,10))} <span class="badge ${c}">${c}</span>` : `<span class="badge">unknown</span>`;
+
+async function load() {
+  try {
+    if (!token) token = (await (await fetch("/api/session")).json()).token;
+    const r = await fetch("/api/items?show_all=" + $("all").checked);
+    if (!r.ok) throw new Error("Server answered " + r.status);
+    data = await r.json();
+    render();
+    if (data.scanning) { if (!poll) poll = setInterval(load, 1500); }
+    else if (poll) { clearInterval(poll); poll = null; }
+  } catch (e) {
+    $("out").innerHTML = `<div class="box err">Could not reach DevShelf: ${esc(e.message)}</div>`;
+  }
+}
+
+function render() {
+  $("rescan").disabled = data.scanning;
+  $("state").textContent = data.scanning ? "Scanning... (this can take a minute)" :
+    data.scanned_at ? "Last scan: " + new Date(data.scanned_at).toLocaleString() : "";
+  if (!data.items.length) {
+    $("out").innerHTML = `<div class="box">${data.scanning ? "Scanning your PC for the first time..." : "No results yet. Press Rescan."}</div>`;
+    return;
+  }
+  const q = $("q").value.trim().toLowerCase();
+  const rows = data.items.filter(i => !q || i.name.toLowerCase().includes(q));
+  const sc = data.scanners.map(s => `<tr><td>${esc(s.name)}</td>
+    <td class="${s.status === "ok" ? "ok" : s.status === "not_installed" ? "warn" : "err"}">${esc(s.status)}</td>
+    <td>${s.count}</td><td>${s.seconds}s</td><td>${esc(s.message)}</td></tr>`).join("");
+  const it = rows.map(i => `<tr><td><b>${esc(i.name)}</b><div class="muted">${esc(i.description)}</div></td>
+    <td>${esc(i.kind)}</td><td>${esc(i.manager)}</td>
+    <td>${i.status === "installed" ? esc(i.version ?? "unknown") : `<span class="${i.status === "error" ? "err" : "warn"}">${i.status === "error" ? "Error" : "Not installed"}</span>`}</td>
+    <td>${size(i.size)}</td><td>${date(i.installed_at, i.installed_confidence)}</td>
+    <td>${i.required_by.length ? esc(i.required_by.join(", ")) : "-"}</td>
+    <td>${i.removable ? "yes" : "no"}</td>
+    <td class="muted" style="word-break:break-all">${esc(i.location ?? i.environment)}</td></tr>`).join("");
+  $("out").innerHTML = `<h3>Scanners</h3><table><tr><th>Scanner</th><th>Status</th><th>Items</th><th>Time</th><th>Message</th></tr>${sc}</table>
+    <h3>Items (${rows.length}${data.hidden_winget ? `, ${data.hidden_winget} non-programming winget apps hidden` : ""})</h3>
+    <table><tr><th>Name</th><th>Kind</th><th>Manager</th><th>Version</th><th>Size</th><th>Installed</th><th>Required by</th><th>Removable</th><th>Location</th></tr>${it || `<tr><td colspan=9>No match.</td></tr>`}</table>`;
+}
+
+$("rescan").onclick = async () => {
+  $("rescan").disabled = true;
+  const r = await fetch("/api/rescan", { method: "POST", headers: { "X-DevShelf-Token": token } });
+  if (!r.ok) { $("state").textContent = "Rescan refused (" + r.status + ")"; return; }
+  setTimeout(load, 300);
+};
+$("q").oninput = () => data && render();
+$("all").onchange = load;
+load();
+</script>
+</body>
+</html>
